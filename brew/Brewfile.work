@@ -15,6 +15,7 @@ brew "python"              # Latest Python (alias tracks newest python@3.x)
 brew "uv"                  # Fast Python package installer and resolver
 brew "herdr"               # Agent multiplexer that lives in your terminal
 brew "playwright-cli"      # Playwright CLI: codegen, selector inspection, screenshots
+brew "mas"                 # Mac App Store command-line interface
 
 # ─── Development & Infrastructure ─────────────────────
 brew "colima"              # Container runtimes on macOS with minimal setup

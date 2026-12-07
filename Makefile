@@ -4,7 +4,7 @@ export PATH := /opt/homebrew/bin:/usr/local/bin:$(PATH)
 ZSHRC := $(HOME)/.zshrc
 ALIASES_LINE := source "$(CURDIR)/zsh/aliases.zsh"
 
-.PHONY: help brew work home aliases git-config git-home git-work acli
+.PHONY: help brew work home aliases git-config git-home git-work acli xcode
 
 help:
 	@echo "make work | make home                   install Homebrew and that Brewfile"
@@ -15,6 +15,7 @@ help:
 	@echo "make git-home                           onboard the personal git identity"
 	@echo "make git-work                           onboard a work git identity (own folder); rerun for each"
 	@echo "make acli                               log acli in to an identity's Atlassian account; rerun for each"
+	@echo "make xcode                              install Xcode from the App Store and point the command-line tools at it"
 
 # install_file,<repo file>,<destination>,<mode>: copy into place, moving aside
 # an existing file that differs so nothing is silently lost
@@ -41,6 +42,10 @@ git-work: git-config
 # One identity's Atlassian account, by API token; rerun to add another or change one
 acli:
 	@acli/login.sh
+
+# Xcode from the App Store via mas, set as the active developer directory; safe to rerun
+xcode:
+	@xcode/setup.sh
 
 # Also replaces a line pointing at where aliases.zsh used to be in this repo
 aliases:
