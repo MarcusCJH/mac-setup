@@ -37,6 +37,8 @@ cask "claude"              # Anthropic's official Claude desktop app
 cask "claude-code"         # Terminal-based AI coding assistant
 cask "codex"               # OpenAI's coding agent for the terminal
 cask "chatgpt"             # OpenAI's official ChatGPT desktop app
+cask "t3-code"             # Minimal GUI for AI code agents
+cask "codexbar"            # Menu bar app for tracking agentic coding limits and usage
 
 # ─── Desktop Applications - Creative & Design ─────────
 cask "figma"               # Collaborative interface design tool
@@ -49,8 +51,9 @@ cask "openlogi"            # Local-first alternative to Logitech Options+
 cask "mos"                 # Smooth scrolling and scroll direction control
 cask "obsidian"            # Markdown knowledge base on local files
 
-# ─── Desktop Applications - Browsers ──────────────────
+# ─── Desktop Applications - Browsers & Media ──────────
 cask "google-chrome"       # Web browser
+cask "spotify"             # Music streaming service
 
 # ─── Desktop Applications - Networking ────────────────
 cask "openvpn-connect"     # Client for OpenVPN Access Server
