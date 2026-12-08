@@ -12,7 +12,7 @@ make acli      # logs acli in to an identity's Atlassian account with an API tok
 make xcode     # installs Xcode from the App Store and points the command-line tools at it
 ```
 
-Each identity has its own folder, `~/Documents/git/<identity>/`. Inside it, git, `gh` and `acli` use that identity's accounts. Everywhere else they use personal's.
+Each identity has its own folder, `~/Developer/<identity>/`. Inside it, git, `gh` and `acli` use that identity's accounts. Everywhere else they use personal's. Repos stay out of `~/Documents` because macOS makes every app, and every Homebrew version of a CLI like `claude`, ask before reading it.
 
 After installing or removing apps, run `make dump-work` (or `make dump-home`) to update that Brewfile, then review the change with `git diff`.
 

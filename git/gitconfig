@@ -7,6 +7,6 @@
 	gpgsign = true
 
 # Identities on this Mac, written by git/identity.sh (make git-home / git-work):
-# personal everywhere, each work identity inside ~/Documents/git/<identity>/
+# personal everywhere, each work identity inside ~/Developer/<identity>/
 [include]
 	path = ~/.gitconfig-identities

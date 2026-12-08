@@ -5,10 +5,14 @@ alias python=python3
 alias pip=pip3
 
 # _identity_get <file> <key>: a setting from ~/<file>-<identity> for the
-# identity folder you're in, ~/Documents/git/<identity>/, else personal's
+# identity folder you're in, else personal's. The folders are the ones git uses,
+# from the includeIf "gitdir:<folder>/" lines git/identity.sh writes.
 _identity_get() {
-	local id=${${PWD#$HOME/Documents/git/}%%/*}
-	[[ -f ~/.gitconfig-$id ]] || id=personal
+	local id=personal key value
+	git config -f ~/.gitconfig-identities --get-regexp '^includeif\.gitdir:' 2>/dev/null |
+		while read -r key value; do
+			[[ $PWD/ == ${${key#includeif.gitdir:}%.path}* ]] && id=${value##*/.gitconfig-}
+		done
 	git config -f ~/$1-$id "$2" 2>/dev/null
 }
 

@@ -5,7 +5,7 @@
 # acli stores the token itself (in the login Keychain), and nothing else does.
 # The site, email and acli's profile ids go in ~/.acli-<identity>, where the acli
 # function in zsh/aliases.zsh reads them to switch to that account inside
-# ~/Documents/git/<identity>/ (personal's is used everywhere else).
+# ~/Developer/<identity>/ (personal's is used everywhere else).
 set -euo pipefail
 
 command -v acli >/dev/null || { echo "Needs acli, from the work Brewfile: make work" >&2; exit 1; }

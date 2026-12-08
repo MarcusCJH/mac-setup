@@ -3,7 +3,7 @@
 #   make git-home  ->  git/identity.sh personal
 #   make git-work  ->  git/identity.sh, which asks for the work identity's name
 # Each identity has its own name, email, 1Password SSH key and repo folder
-# ~/Documents/git/<identity>/; personal is used everywhere else. Creates the
+# ~/Developer/<identity>/; personal is used everywhere else. Creates the
 # key if needed, walks you through adding it to GitHub, logs the GitHub CLI in
 # as that account (if gh is installed), and writes
 # ~/.gitconfig-<identity> and ~/.ssh/github-<identity>.pub (the public key it
@@ -11,7 +11,10 @@
 # files and rerun.
 set -euo pipefail
 
-repos=$HOME/Documents/git
+# Where every identity folder lives; zsh/aliases.zsh reads the folders back from
+# ~/.gitconfig-identities. Kept out of ~/Documents: macOS makes each app, and
+# each Homebrew version of a CLI like claude, ask before reading it.
+repos=$HOME/Developer
 # The 1Password agent socket, as set in ~/.ssh/config
 agent=$(ssh -G github.com 2>/dev/null | sed -n 's/^identityagent //p')
 
@@ -49,7 +52,7 @@ github_login() {
 identity=${1:-}
 if [ -z "$identity" ]; then
 	echo "Identities on this Mac: $(identities | xargs)"
-	identity=$(ask "Work identity to add or change; also its folder ~/Documents/git/<name>/ (e.g. acme)" "")
+	identity=$(ask "Work identity to add or change; also its folder ${repos/#$HOME/~}/<name>/ (e.g. acme)" "")
 fi
 case $identity in
 	"" | *[!A-Za-z0-9._-]*) echo "Use letters, digits, '.', '_' or '-' for the identity" >&2; exit 1 ;;
