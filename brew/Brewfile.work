@@ -16,6 +16,7 @@ brew "uv"                  # Fast Python package installer and resolver
 brew "herdr"               # Agent multiplexer that lives in your terminal
 brew "playwright-cli"      # Playwright CLI: codegen, selector inspection, screenshots
 brew "mas"                 # Mac App Store command-line interface
+brew "xcodes"              # Command-line tool to install and switch between multiple versions of Xcode
 
 # ─── Development & Infrastructure ─────────────────────
 brew "colima"              # Container runtimes on macOS with minimal setup
@@ -24,7 +25,7 @@ brew "docker-compose"      # Isolated development environments using Docker
 
 # ─── Desktop Applications - Development Tools ─────────
 cask "visual-studio-code"  # Open-source code editor
-cask "cursor"              # AI-powered code editor
+cask "grok-build-app"      # Cursor, now Grok Build: AI-powered code editor
 cask "cursor-cli"          # Command-line agent for Cursor
 cask "jetbrains-toolbox"   # JetBrains tools manager
 cask "ghostty"             # GPU-accelerated native terminal emulator
@@ -32,6 +33,7 @@ cask "stablyai/orca/orca"  # IDE for orchestrating AI coding agents across workt
 cask "bruno"               # Open source IDE for exploring and testing APIs
 cask "drawio"              # draw.io diagramming desktop app
 cask "homebrew-app"        # Homebrew's official GUI
+cask "xcodes-app"          # Install and switch between multiple versions of Xcode
 
 # ─── Desktop Applications - AI Tools ──────────────────
 cask "claude"              # Anthropic's official Claude desktop app
